@@ -20,8 +20,8 @@ Feedback _$FeedbackFromJson(Map<String, dynamic> json) => Feedback(
       likeCount: (json['likeCount'] as num?)?.toInt() ?? 0,
       isLiked: json['liked'] as bool? ?? false,
       allowComment: json['allowComment'] as bool? ?? true,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      createdAt: parseServerTime(json['createdAt'] as String),
+      updatedAt: parseServerTime(json['updatedAt'] as String),
       clientInfo: json['clientInfo'] == null
           ? null
           : ClientInfo.fromJson(json['clientInfo'] as Map<String, dynamic>),
@@ -46,8 +46,8 @@ Map<String, dynamic> _$FeedbackToJson(Feedback instance) => <String, dynamic>{
       'likeCount': instance.likeCount,
       'liked': instance.isLiked,
       'allowComment': instance.allowComment,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'updatedAt': instance.updatedAt.toIso8601String(),
+      'createdAt': serverTimeToJson(instance.createdAt),
+      'updatedAt': serverTimeToJson(instance.updatedAt),
       'clientInfo': instance.clientInfo,
       'customInfo': instance.customInfo,
       'mark': instance.mark,

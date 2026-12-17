@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/server_time.dart';
 import 'author.dart';
 import 'attachment.dart';
 import 'feedback_mark.dart';
@@ -28,7 +29,9 @@ class Feedback {
   final bool isLiked;
   @JsonKey(name: 'allowComment', defaultValue: true)
   final bool allowComment;
+  @JsonKey(fromJson: parseServerTime, toJson: serverTimeToJson)
   final DateTime createdAt;
+  @JsonKey(fromJson: parseServerTime, toJson: serverTimeToJson)
   final DateTime updatedAt;
   final ClientInfo? clientInfo;
   final Map<String, dynamic>? customInfo;

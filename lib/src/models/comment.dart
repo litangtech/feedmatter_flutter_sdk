@@ -1,5 +1,6 @@
 import 'package:feedmatter_flutter_sdk/src/models/attachment.dart';
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/server_time.dart';
 
 import 'author.dart';
 import 'client_info.dart';
@@ -21,6 +22,7 @@ class Comment {
   final int replyCount;
   @JsonKey(defaultValue: 0)
   final int totalReplyCount;
+  @JsonKey(fromJson: parseServerTime, toJson: serverTimeToJson)
   final DateTime createdAt;
   final ClientInfo? clientInfo;
   final CommentMark? mark;

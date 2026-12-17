@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import '../utils/server_time.dart';
 import 'attachment.dart';
 import 'author.dart';
 import 'client_info.dart';
@@ -20,6 +21,7 @@ class MainCommentWithReplies {
   final Author author;
 
   /// 创建时间
+  @JsonKey(fromJson: parseServerTime, toJson: serverTimeToJson)
   final DateTime createdAt;
 
   /// 评论标记

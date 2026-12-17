@@ -12,7 +12,7 @@ MainCommentWithReplies _$MainCommentWithRepliesFromJson(
       id: json['id'] as String,
       content: json['content'] as String,
       author: Author.fromJson(json['author'] as Map<String, dynamic>),
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: parseServerTime(json['createdAt'] as String),
       mark: json['mark'] == null
           ? null
           : CommentMark.fromJson(json['mark'] as Map<String, dynamic>),
@@ -33,7 +33,7 @@ Map<String, dynamic> _$MainCommentWithRepliesToJson(
       'id': instance.id,
       'content': instance.content,
       'author': instance.author,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'createdAt': serverTimeToJson(instance.createdAt),
       'mark': instance.mark,
       'status': instance.status,
       'clientInfo': instance.clientInfo,

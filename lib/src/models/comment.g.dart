@@ -16,7 +16,7 @@ Comment _$CommentFromJson(Map<String, dynamic> json) => Comment(
       pinned: json['pinned'] as bool? ?? false,
       replyCount: (json['replyCount'] as num?)?.toInt() ?? 0,
       totalReplyCount: (json['totalReplyCount'] as num?)?.toInt() ?? 0,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: parseServerTime(json['createdAt'] as String),
       clientInfo: json['clientInfo'] == null
           ? null
           : ClientInfo.fromJson(json['clientInfo'] as Map<String, dynamic>),
@@ -40,7 +40,7 @@ Map<String, dynamic> _$CommentToJson(Comment instance) => <String, dynamic>{
       'pinned': instance.pinned,
       'replyCount': instance.replyCount,
       'totalReplyCount': instance.totalReplyCount,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'createdAt': serverTimeToJson(instance.createdAt),
       'clientInfo': instance.clientInfo,
       'mark': instance.mark,
       'attachments': instance.attachments,
